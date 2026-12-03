@@ -1,0 +1,53 @@
+{
+  "model": {"width": 256, "gain": 1.0},
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.0004,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "bptt_steps": 256,
+    "increment_weight": 0.1,
+    "bias_weight": 0.1
+  },
+  "recipes": {
+    "free": {
+      "seeds": [17, 29, 43, 71, 101],
+      "hours": 8.0,
+      "point_quota": 382322573,
+      "horizons": [1000, 5000, 10000],
+      "probabilities": [0.2, 0.4, 0.4]
+    },
+    "long": {
+      "seeds": [17, 29, 43],
+      "hours": 24.0,
+      "horizons": [1, 16, 64, 256, 1024, 5000],
+      "teacher_forcing_zero_fraction": 0.3,
+      "bptt_steps": 128
+    },
+    "short": {
+      "seeds": [17, 29, 43],
+      "hours": 24.0,
+      "horizons": [8],
+      "teacher_forcing_zero_fraction": 0.3,
+      "bptt_steps": 128
+    },
+    "pe": {
+      "seeds": [17, 29, 43],
+      "hours": 2.0,
+      "point_quota": 95580643,
+      "horizons": [1000, 5000, 10000],
+      "probabilities": [0.2, 0.4, 0.4],
+      "exposure_segments": [128, 512, 2048, 5000, 10000],
+      "tape_quota": 3424
+    },
+    "ss": {
+      "seeds": [17, 29, 43],
+      "hours": 2.0,
+      "point_quota": 95580643,
+      "horizons": [1000, 5000, 10000],
+      "probabilities": [0.2, 0.4, 0.4],
+      "sampling_initial_probability": 0.2,
+      "sampling_zero_fraction": 0.15
+    }
+  }
+}

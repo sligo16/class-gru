@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "class-gru"
+version = "0.1.0"
+description = "Conditional autoregressive evolution of EAST magnetic measurements"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "torch>=2.5,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+class-gru = "class_gru.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
